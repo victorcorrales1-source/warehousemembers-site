@@ -12,6 +12,6 @@ function ask(n,move){const [q,opts]=Q[n];
   if(n)box.querySelector('.link').onclick=()=>ask(0,true);if(move)focusHead()}
 function result(){
   box.innerHTML=`<div class="done"><p class="res">You’re a</p><h2>${STYLE[ans[1]]}</h2>
-<div class="offer"><a class="btn" rel="sponsored nofollow noopener" href="${OFFER.replace(/&/g,'&amp;')}">See how to earn a $750 reward</a><p>Ad. Takes 20 deals, and some cost money. Not from Costco.</p></div><button class="link" type="button">Start over</button></div>`;
+<div class="offer"><small>Ad</small><a class="btn" rel="sponsored nofollow noopener" href="${OFFER.replace(/&/g,'&amp;')}">See how to earn a $750 reward</a></div><button class="link" type="button">Start over</button></div>`;
   box.querySelector('.link').onclick=()=>ask(0,true);focusHead();document.querySelector('.card').scrollIntoView({block:'start'})}
 ask(0);

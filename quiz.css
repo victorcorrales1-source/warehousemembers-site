@@ -20,6 +20,6 @@
 .link{margin-top:18px;padding:8px 0;min-height:44px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .body p{margin-top:12px}.res{margin-top:0!important;color:var(--blue);font-weight:700}.res+h2{font-size:34px;margin:4px 0 0}
 .done{text-align:center;padding:10px 0 4px}.done h2{font-size:42px!important;letter-spacing:-.04em}
-.offer{margin-top:24px}.offer .btn{text-decoration:none;color:#fff;background:var(--blue);border-color:var(--blue);font-size:19px;min-height:60px}.offer .btn:hover{background:#074a8b}.offer p{font-size:15px;color:var(--text)}
+.offer{margin-top:24px}.offer .btn{text-decoration:none;color:#fff;background:var(--blue);border-color:var(--blue);font-size:19px;min-height:60px}.offer .btn:hover{background:#074a8b}.offer small{display:block;margin-bottom:4px;font-size:13px;color:var(--text)}
 .quiz footer{background:#f6f7f8}.narrow{display:flex;justify-content:space-between;gap:20px}.narrow p{margin:0!important}.narrow p+p{white-space:nowrap}.narrow a+a{margin-left:14px}
 @media(max-width:650px){.quiz main{padding:20px 0 36px}.top{padding:16px 18px;grid-template-columns:1fr 36%;gap:8px}.top h1{font-size:7.4vw}.body{padding:22px 18px 26px}.body h2{font-size:23px}.res+h2{font-size:28px}.narrow{display:block}.narrow p+p{margin-top:10px!important}}
