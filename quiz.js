@@ -3,18 +3,15 @@ const I={cal:'<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const Q=[['How often do you shop at a warehouse club?',[['cal','Every week'],['cal','A few times a month'],['cal','Every month or two'],['clock','Hardly ever']]],
 ['What usually ends up in your cart?',[['list','Only what is on my list'],['tag','Whatever is the best deal'],['star','Something I did not come for'],['box','Enough to last for months']]]];
-const STYLE=[['The List Keeper','You know what you need and you leave with it. That is the easiest way to keep a bulk trip from getting expensive.'],['The Deal Spotter','You look for the lowest price first. Check the price per unit as well, because the biggest pack is not always the cheapest.'],['The Treasure Hunter','Half the fun is finding something new. Try giving yourself one surprise item per trip and sticking to the list for the rest.'],['The Stock-Up Pro','Your shelves are ready for anything. Put the newest packs at the back so the older ones get used first.']];
-const OFTEN=['Since you go every week, buy fresh food in amounts you will finish before the next trip.','A few trips a month suits fresh food for the week and pantry basics once.','With a month or more between trips, frozen and dry goods will serve you best.','If you hardly ever go, compare what you would save in a year with the cost of a membership.'];
+const STYLE=["List Keeper","Deal Spotter","Treasure Hunter","Stock-Up Pro"];
 const box=document.getElementById('step'),ans=[];
 function focusHead(){const h=box.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
 function ask(n,move){const [q,opts]=Q[n];
   box.innerHTML=`<div class="prog">Question ${n+1} of 2<div class="track"><i style="width:${(n+1)*50}%"></i></div></div><h2>${q}</h2>`+opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}"><b>${svg(o[0])}</b><span>${o[1]}</span>${svg('next')}</button>`).join('')+(n?'<button class="link" type="button">Back</button>':'');
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[n]=+b.dataset.i;n?result():ask(1,true)});
   if(n)box.querySelector('.link').onclick=()=>ask(0,true);if(move)focusHead()}
-function result(){const [name,text]=STYLE[ans[1]];
-  box.innerHTML=`<p class="res">Your shopping style</p><h2>${name}</h2><p>${text}</p><p>${OFTEN[ans[0]]}</p><p><a href="guide/">See what is worth buying in bulk</a></p>
-<section class="offer"><p class="paid">Paid link: we may earn a commission if you sign up</p><h3>A rewards program you can look at</h3><p>RewardZone USA gives rewards to people who complete its partners’ deals. It is separate from this quiz, and it is not run by Costco or any other store. Before you start:</p>
-<ul><li>You have to finish 20 deals to claim the $750 reward it advertises.</li><li>Many deals cost money, such as subscriptions and purchases.</li><li>Some deals take up to 60 days, and you must verify your ID to be paid.</li><li>They will ask for your personal details.</li></ul>
-<a class="btn" rel="sponsored nofollow noopener" href="${OFFER.replace(/&/g,'&amp;')}">Go to the RewardZone offer</a></section><button class="link" type="button">Take the quiz again</button>`;
+function result(){
+  box.innerHTML=`<div class="done"><p class="res">You’re a</p><h2>${STYLE[ans[1]]}</h2>
+<div class="offer"><a class="btn" rel="sponsored nofollow noopener" href="${OFFER.replace(/&/g,'&amp;')}">See how to earn a $750 reward</a><p>Ad. Takes 20 deals, and some cost money. Not from Costco.</p></div><button class="link" type="button">Start over</button></div>`;
   box.querySelector('.link').onclick=()=>ask(0,true);focusHead();document.querySelector('.card').scrollIntoView({block:'start'})}
 ask(0);
