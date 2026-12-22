@@ -1,17 +1,17 @@
 // [id, picture, name, aisle, stock up?, tip, tile colour]
 const ITEMS=[
-['chicken','🍗','Rotisserie chicken','Fresh',1,'Pull the meat off while it is still warm. It keeps three to four days in the fridge, and the bones make a pot of stock.'],
-['berries','🫐','Fresh berries','Fresh',0,'Tip the box and look for juice or fuzz. If your house will not finish it in three days, go to the freezer aisle instead.'],
-['paper-towels','🧻','Paper towels','Household',1,'They never expire, so closet space is the only limit. Go by total square feet, because every brand counts a “double roll” its own way.'],
-['rice','🍚','White rice','Pantry',1,'Dry and sealed, white rice lasts for years. Brown rice turns much sooner, so get that in a smaller bag.'],
-['avocados','🥑','Avocados','Fresh',0,'They tend to ripen together. Move the ripe ones to the fridge to buy a few extra days, or pick up two singles.'],
-['laundry','🧺','Laundry detergent','Household',1,'The load count usually assumes a small, lightly soiled wash. Work out the cost using the amount you really pour.'],
-['coffee','☕','Coffee beans','Pantry',0,'Beans taste best in the first few weeks after opening. Skip the giant bag unless there are several coffee drinkers at home.'],
-['frozen-veg','🥦','Frozen vegetables','Frozen',1,'No washing, no chopping and nothing wilts. Clear a shelf in the freezer before you leave for the store.'],
-['pizza','🍕','Frozen pizza','Frozen',0,'Those boxes are wide. Measure your freezer first, then work out the price of one pizza against your usual brand on sale.'],
-['tomatoes','🥫','Canned tomatoes','Pantry',1,'An easy one to keep on hand for sauce, soup and chili. Skip dented cans and put the newest ones at the back.'],
-['dish-tabs','🧼','Dishwasher tabs','Household',0,'Moisture makes them stick together. Buy the tub only if you have a dry cabinet and already like that brand.'],
-['frozen-fruit','🍓','Frozen fruit','Frozen',1,'Picked ripe and ready for smoothies all year. Check the bag for one big icy lump, which means it has thawed before.']
+['chicken','🍗','Rotisserie chicken','Fresh',1,'Carve it while it is warm and put half away for tomorrow. Leftovers keep three to four days in the fridge, so have a soup, salad or taco night in mind.'],
+['berries','🫐','Fresh berries','Fresh',0,'Tip the box and look for juice or fuzz underneath. If your house will not finish it in about three days, frozen berries give you more for the money.'],
+['paper-towels','🧻','Paper towels','Household',1,'Go by total square feet, because every brand counts a “double roll” its own way. They never expire, so the only real limit is your closet.'],
+['rice','🍚','Rice','Pantry',1,'White rice lasts for years when it is dry and sealed, so a big bag is a safe buy. Brown rice turns much sooner. Have a bin with a tight lid ready.'],
+['avocados','🥑','Avocados','Fresh',0,'They tend to ripen all at once. Feel a few through the bag before you pick it up, and move the ripe ones to the fridge to gain a few extra days.'],
+['laundry','🧺','Laundry detergent','Household',1,'The load count on the label usually assumes a small, lightly soiled wash. Work out the cost using the amount you really pour, then compare.'],
+['coffee','☕','Coffee beans','Pantry',0,'Beans taste best in the first few weeks after opening. Unless several people at home drink coffee every day, the giant bag may go flat first.'],
+['frozen-veg','🥦','Frozen vegetables','Frozen',1,'No washing, no chopping and nothing wilts in the drawer. Clear a freezer shelf before you leave, and look for loose pieces instead of a solid block.'],
+['pizza','🍕','Frozen pizza','Frozen',0,'Those boxes are wide, so measure your freezer first. Then work out the price of one pizza and check it against your usual brand when it is on sale.'],
+['tomatoes','🥫','Canned tomatoes','Pantry',1,'Easy to use up in sauce, soup and chili. Check that the cans are the size your recipes call for, skip any dents and put the newest at the back.'],
+['dish-tabs','🧼','Dishwasher tabs','Household',0,'Damp air makes them stick together, so they need a dry cabinet. If you have never used the brand, test a small box before you buy the big tub.'],
+['frozen-fruit','🍓','Frozen fruit','Frozen',1,'Ready for smoothies all year with nothing to peel or trim. Squeeze the bag first, since one big icy lump means it has thawed and frozen again.']
 ],TILES=['#fff1d4','#e2f4ea','#e6f1fe'];
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const KEY='wm-list';let list=new Set(),aisle='All';
@@ -31,7 +31,7 @@ for(const n of ['All','Fresh','Pantry','Frozen','Household']){const b=el('button
   b.onclick=()=>{aisle=n;for(const x of $('.tabs').children)x.setAttribute('aria-pressed',x===b);drawCards()};$('.tabs').append(b)}
 $('form').addEventListener('submit',e=>e.preventDefault());
 $('form').addEventListener('input',()=>{const [a,x,b,y]=['#pa','#qa','#pb','#qb'].map(s=>$(s).valueAsNumber),o=$('#result');
-  if(![a,x,b,y].every(v=>v>0)){o.textContent='Fill in both packs to see which one costs less.';return}
+  if(![a,x,b,y].every(v=>v>0)){o.textContent='Enter both prices and sizes to compare.';return}
   const p=a/x,q=b/y,m=v=>'$'+v.toFixed(v<1?3:2);
   if(Math.abs(p-q)/Math.max(p,q)<.005){o.textContent='About the same: '+m(p)+' and '+m(q)+' per unit.';return}
   o.textContent='Pack '+(p<q?'A':'B')+' costs less: '+m(Math.min(p,q))+' per unit, against '+m(Math.max(p,q))+'.'});
