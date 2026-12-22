@@ -1,0 +1,26 @@
+.quiz{min-height:100vh;display:flex;flex-direction:column}
+.quiz header{background:#f6f7f8;border:0}
+.time{display:flex;align-items:center;gap:7px;color:var(--blue);font-size:14px;font-weight:700}
+.quiz svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.quiz .logo svg{stroke:none}
+.time svg{width:22px;height:22px}
+.bar{background:var(--blue);color:#fff;font-weight:700}.bar .wrap{padding:10px 0}
+.quiz main{flex:1;padding:44px 0 60px}
+.card,.narrow{width:min(650px,92%);margin-inline:auto}
+.card{border:1px solid #cdd6df;border-radius:4px;overflow:hidden}
+.top{display:grid;grid-template-columns:1fr 34%;align-items:center;gap:16px;padding:18px 38px;background:var(--sky);border-bottom:4px solid var(--blue)}
+.top h1{font-size:38px;font-weight:900;line-height:1.12;letter-spacing:-.03em}.top h1 span{color:var(--blue)}
+.top img{width:100%}
+.body{padding:28px 38px 36px}
+.prog{display:flex;align-items:center;gap:18px;color:var(--blue);font-size:14px;font-weight:700}
+.track{flex:1;height:7px;border-radius:4px;background:#e5eaf0;overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}
+.body h2{font-size:27px;margin:20px 0 18px;color:#17212c}.body h2:focus{outline:0}
+.opt{display:flex;align-items:center;gap:15px;width:100%;min-height:64px;margin-top:12px;padding:10px 20px 10px 17px;border:1px solid var(--blue);border-radius:4px;background:#fff;color:var(--blue);font-size:17px;font-weight:700;text-align:left;cursor:pointer}
+.opt:hover{background:#f1f8ff}.opt svg{width:22px;height:22px;flex:none}.opt span{flex:1}
+.opt b{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--sky)}
+.link{margin-top:18px;padding:8px 0;min-height:44px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.body p{margin-top:12px}.res{margin-top:0!important;color:var(--blue);font-weight:700}.res+h2{font-size:34px;margin:4px 0 0}
+.offer{margin-top:28px;padding:22px;border:1px solid #d9c89a;border-radius:4px;background:#fffaec}
+.offer h3{margin:0}.offer .paid{margin:0 0 6px;font-size:14px;font-weight:700;color:#7a5200}.offer ul{margin:12px 0 0;padding-left:20px}.offer li{margin-top:5px}
+.offer .btn{margin-top:14px;text-decoration:none;color:#fff;background:var(--blue);border-color:var(--blue);font-size:17px;min-height:52px}.offer .btn:hover{background:#074a8b}
+.quiz footer{background:#f6f7f8}.narrow{display:flex;justify-content:space-between;gap:20px}.narrow p{margin:0!important}.narrow p+p{white-space:nowrap}.narrow a+a{margin-left:14px}
+@media(max-width:650px){.quiz main{padding:20px 0 36px}.top{padding:16px 18px;grid-template-columns:1fr 36%;gap:8px}.top h1{font-size:7.4vw}.body{padding:22px 18px 26px}.body h2{font-size:23px}.res+h2{font-size:28px}.narrow{display:block}.narrow p+p{margin-top:10px!important}}
